@@ -80,6 +80,12 @@ summary { cursor: pointer; color: #175e46; font-size: 13px; font-weight: 600 } s
 .box { min-width: 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); overflow: hidden }
 .box-heading { padding: 16px 18px 13px; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; align-items: center }
 .box-heading h3 { font-size: 19px } .count { color: var(--muted); font: 12px var(--mono) }
+.performance { margin-bottom: 16px }
+.performance > h3 { margin: 16px 18px 4px }
+.performance > .note { margin: 0 18px 14px }
+.sector-performance { min-width: 810px }
+.sector-performance td,.sector-performance th { border-bottom: 1px solid var(--rule) }
+.sector-performance .num { white-space: nowrap }
 .scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: #98b39e transparent }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: left }
 th, td { border-bottom: 1px solid #e2e8e0; padding: 10px 9px; text-align: left; vertical-align: top }
