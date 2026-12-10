@@ -23,7 +23,7 @@ a:hover { color: #0e3c30 }
 .skip:focus { top: 4px }
 .wrap { width: min(1352px, calc(100% - 8vw)); margin-inline: auto }
 .topline { background: var(--forest); color: white; border-bottom: 4px solid #a9cba2 }
-.bar, .identity, nav, .title-line, .section-head, .title-status, .ticker-name, .legend, .hero-score, .source-title { display: flex; align-items: center }
+.bar, .identity, nav, .title-line, .section-head, .title-status, .ticker-name, .legend, .source-title { display: flex; align-items: center }
 .bar { justify-content: space-between; min-height: 61px; gap: 24px }
 .identity { gap: 12px; color: white; text-decoration: none; font-weight: 670; font-size: 18px; letter-spacing: -.5px }
 .identity:hover, nav a:hover { color: var(--mint) }
@@ -80,12 +80,10 @@ summary { cursor: pointer; color: #175e46; font-size: 13px; font-weight: 600 } s
 .box { min-width: 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); overflow: hidden }
 .box-heading { padding: 16px 18px 13px; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; align-items: center }
 .box-heading h3 { font-size: 19px } .count { color: var(--muted); font: 12px var(--mono) }
-.performance { margin-bottom: 16px }
-.performance > h3 { margin: 16px 18px 4px }
-.performance > .note { margin: 0 18px 14px }
-.sector-performance { min-width: 810px }
-.sector-performance td,.sector-performance th { border-bottom: 1px solid var(--rule) }
-.sector-performance .num { white-space: nowrap }
+.sector-read { margin-top: 14px; max-width: 75ch; color: var(--muted); font-size: 16px }
+.sector-read:empty { display: none }
+.report-outcomes table { min-width: 760px }
+.report-outcomes h3, .report-outcomes > .note { margin: 10px 15px }
 .scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: #98b39e transparent }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: left }
 th, td { border-bottom: 1px solid #e2e8e0; padding: 10px 9px; text-align: left; vertical-align: top }
@@ -141,7 +139,7 @@ footer { background: #153c33; color: #e8f3e8; padding: 21px 0 }
 }
 @media(max-width: 600px) {
   .wrap { width: calc(100% - 28px) } .bar { flex-wrap: wrap; justify-content: flex-start; gap: 5px 18px; padding: 10px 0 }
-  nav { gap: 17px } nav a { font-size: 12px } .identity { font-size: 16px } .brandmark { height: 20px }
+  nav { gap: 8px 17px; flex-wrap: wrap } nav a { font-size: 13px } .identity { font-size: 16px } .brandmark { height: 20px }
   .intro { padding: 25px 0 16px } .title-status { font-size: 11px; padding: 4px 9px }
   .hero { grid-template-columns: 1fr } .score-panel { gap: 5px } .hero-score strong { font-size: 54px }
   .components { padding: 15px 18px } .components .label { margin-bottom: 8px } .component { margin-bottom: 6px }
