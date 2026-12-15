@@ -80,7 +80,50 @@ summary { cursor: pointer; color: #175e46; font-size: 13px; font-weight: 600 } s
 .box { min-width: 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); overflow: hidden }
 .box-heading { padding: 16px 18px 13px; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; align-items: center }
 .box-heading h3 { font-size: 19px } .count { color: var(--muted); font: 12px var(--mono) }
-.sector-read { margin-top: 14px; max-width: 75ch; color: var(--muted); font-size: 16px }
+.sector-read { margin-top: 14px; max-width: 102ch; color: var(--muted); font-size: 16px }
+.intro + #sectors { margin-top: 12px }
+.intro > .note { margin-bottom: 12px }
+.context-band { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:1px; overflow:hidden; background:var(--rule); border:1px solid var(--rule); border-radius:8px; margin:12px 0 16px }
+.context-band > div { padding:14px 17px; background:#eef3ec }
+.context-band strong { display:block; font:600 18px/1.35 var(--mono); letter-spacing:-.03em; margin:5px 0 3px; color:var(--forest) }
+.context-band p:last-child { color:var(--muted); font-size:13px }
+.context-band > div:first-child { color:white; background:var(--forest) }
+.context-band > div:first-child strong { color:white }
+.context-band > div:first-child p { color:#d1e5d7 }
+.return-pair { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 10px }
+.gain,.loss { font-weight:700 }
+.gain { color:#246541 }
+.loss { color:#963e29 }
+.sensitive { display:inline-block; margin-top:3px; background:#f6ead1; font:600 11px/1.4 var(--sans); color:#774715; border-radius:3px; padding:1px 5px }
+.rank-dates { margin-top:10px }
+.filing-updates { margin-top:8px; font:13px/1.5 var(--sans); overflow-wrap:anywhere }
+.filing-updates details,.filing-updates details p { margin-block:7px }
+.filing-updates summary { font-size:12px }
+.filing-updates .review { background:#faf2e1; padding:10px 12px; color:#624019; border-left:3px solid #bc8b38; border-radius:2px; margin-bottom:8px }
+.filing-updates .review p { margin-top:4px }
+.filing-updates a { display:block; margin-bottom:3px }
+.ideas .risk .filing-updates { margin-top:0 }
+.risk-panel { margin:24px 0 }
+.idea-links { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px }
+.idea-links a { background:white; border:1px solid var(--rule); border-radius:5px; padding:8px 11px; font:13px var(--mono); text-decoration:none }
+.idea-links a:hover { border-color:var(--forest) }
+.idea-links b { text-decoration:underline; text-underline-offset:3px }
+.idea-links span { color:#794816; background:#fff1dc; font:600 11px var(--sans); padding:2px 5px; border-radius:4px }
+.ideas tr:target > th { box-shadow:inset 4px 0 var(--forest); background:#edf3eb }
+.checks-table { font:14px/1.4 var(--mono); min-width:780px }
+.checks-table th { font-family:var(--sans) }
+.checks-table tbody td { white-space:nowrap }
+.checks-table .caution { background:#f9efd9; color:#734218 }
+.checks-table .caution .name { color:inherit }
+.risk-panel > .note,.risk-panel details p { margin:6px 0 }
+.return-chart { width:22%; min-width:175px; font-family:var(--mono) }
+.return-chart > div { display:flex; align-items:center; gap:8px; justify-content:space-between }
+.return-chart .num { min-width:7ch; text-align:right }
+.rail { height:16px; flex:1; display:block; position:relative; background:#eff2ed; border-radius:4px }
+.rail::before,.rail i { content:""; position:absolute; top:0; bottom:0; left:50%; width:1px; background:#728276 }
+.rail b { height:10px; top:3px; position:absolute; background:#508661 }
+.rail b.down { background:#c7775e }
+.rail i { background:#152e2a; width:3px; margin-left:-1px; box-shadow:0 0 0 1px #fff }
 .sector-read:empty { display: none }
 .report-outcomes table { min-width: 760px }
 .report-outcomes h3, .report-outcomes > .note { margin: 10px 15px }
@@ -154,6 +197,20 @@ footer { background: #153c33; color: #e8f3e8; padding: 21px 0 }
   .event { grid-column: 1/-1; border-top: 1px solid var(--rule); padding: 15px 20px; display: block }
   .event .label { margin-bottom: 5px } .event h3 { font-size: 20px; margin-bottom: 3px } .event a { margin-left: 8px }
   .ranking-grid { grid-template-columns: 1fr } .rotation-grid { grid-template-columns: 1fr }
+  .checks-table,.checks-table tbody { display:block; min-width:0 }
+  .checks-table thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  .checks-table tbody tr { display:grid; grid-template-columns:1fr 1fr; padding:9px 12px; border-bottom:1px solid var(--rule) }
+  .checks-table tbody tr:last-child { border-bottom:0 }
+  .checks-table tbody th,.checks-table tbody td { border:0; padding:6px; white-space:normal }
+  .checks-table tbody th { grid-column:1/-1 }
+  .checks-table th .name { display:inline; margin-left:4px }
+  .checks-table td::before { display:block; color:var(--muted); font:12px var(--sans); margin-bottom:3px }
+  .checks-table td:nth-child(2)::before { content:"20-session return" }
+  .checks-table td:nth-child(3)::before { content:"vs SPY" }
+  .checks-table td:nth-child(4)::before { content:"vs ETF" }
+  .checks-table td:nth-child(5)::before { content:"Max drawdown" }
+  .checks-table td:nth-child(6)::before { content:"vs ETF without best day" }
+  .checks-table td:nth-child(7)::before { content:"Evidence age limit" }
 }
 @media(max-width: 600px) {
   .wrap { width: calc(100% - 28px) } .bar { flex-wrap: wrap; justify-content: flex-start; gap: 5px 18px; padding: 10px 0 }
@@ -164,6 +221,20 @@ footer { background: #153c33; color: #e8f3e8; padding: 21px 0 }
   .event { grid-column: auto } .event a { margin-left: 0; display: block } .intro-meta { gap: 4px 10px }
   .section-head { margin-bottom: 12px } .inputs-grid { grid-template-columns: 1fr } .rank-change { font-size: 10px }
   .ranks { font-size:12px; min-width: 320px } .ranks .stats { font-size: 11px } .ranks .symbol { font-size: 13px }
+  .ranks .stats,.ranks th:last-child { white-space:normal }
+  .ranks > thead th:nth-child(1) { width:15% }
+  .ranks > thead th:nth-child(2) { width:31% }
+  .ranks > thead th:nth-child(3) { width:13% }
+  .ranks > thead th:nth-child(4) { width:41% }
+  .ranks > thead th { font-size:9px; white-space:normal }
+  .ranks > tbody > tr > th .name { font-size:11px }
+  .ranks .rank-change { font-size:9px }
+  .ranks > tbody > tr > td:last-child { padding-right:6px }
+  .idea-links a { flex:auto; font-size:12px; padding:8px; display:flex; align-items:center; gap:8px }
+  .ranks .name,.rank-change { overflow-wrap:anywhere; white-space:normal }
+  .watch-grid article .filing-updates { grid-column:1/-1 }
+  .context-band > div { padding:10px 13px }
+  .context-band strong { font-size:16px; margin:2px 0 }
   .box-heading,.empty { padding: 12px } .ranks th:first-child,.ranks td:first-child { padding-left: 9px }
   .sources-grid { gap: 8px } footer { padding: 18px 0 }
   .ideas,.ideas tbody,.ideas tr,.ideas td,.ideas th[scope=row] { display:block; min-width:0; max-width:100%; }
